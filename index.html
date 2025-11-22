@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Nguyên tố Rubidi (Rb)</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: #fbf3ff;
+        color: #333;
+    }
+
+    header {
+        background: linear-gradient(135deg, #a770ef, #cf8bf3, #fdb99b);
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 40px;
+        font-weight: 700;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 30px auto;
+    }
+
+    .card {
+        background: white;
+        padding: 20px 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+        margin-top: 0;
+        color: #6c3483;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 6px;
+        background: #9b59b6;
+        color: white;
+        cursor: pointer;
+        margin-right: 10px;
+        font-size: 14px;
+        transition: 0.25s;
+    }
+
+    button:hover {
+        background: #884ea0;
+    }
+
+    ul { margin-top: 8px; }
+
+    pre {
+        background: #f0e6f6;
+        padding: 10px 15px;
+        border-radius: 6px;
+    }
+
+    .property-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .property-table td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .property-table td:first-child {
+        font-weight: 600;
+        width: 40%;
+    }
+
+    /* =============== ELECTRON QUAY =============== */
+
+    .atom-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    .atom {
+        position: relative;
+        width: 420px;
+        height: 420px;
+    }
+
+    .nucleus {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        background: #6c3483;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        font-size: 22px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 15px rgba(0,0,0,0.4) inset;
+    }
+
+    .orbit {
+        position: absolute;
+        border: 2px solid #bb8fce;
+        border-radius: 50%;
+        animation: rotate linear infinite;
+    }
+
+    .electron {
+        width: 14px;
+        height: 14px;
+        background: #8e44ad;
+        border-radius: 50%;
+        position: absolute;
+        top: -7px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .orbit.k { width: 120px; height: 120px; top: 150px; left: 150px; animation-duration: 3s; }
+    .orbit.l { width: 180px; height: 180px; top: 120px; left: 120px; animation-duration: 5s; }
+    .orbit.m { width: 260px; height: 260px; top: 80px; left: 80px; animation-duration: 7s; }
+    .orbit.n { width: 340px; height: 340px; top: 40px; left: 40px; animation-duration: 9s; }
+    .orbit.o { width: 410px; height: 410px; top: 5px; left: 5px; animation-duration: 11s; } /* 1 electron */
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Nguyên tố Rubidi (Rb)</h1>
+</header>
+
+<div class="container">
+
+<!-- PHÁT ÂM -->
+<div class="card">
+    <h2><i class="fa-solid fa-volume-high"></i> Phát âm tên nguyên tố</h2>
+    <button onclick="speak('rubidium','en-GB')"><i class="fa-solid fa-headphones"></i> Anh (UK)</button>
+    <button onclick="speak('rubidium','en-US')"><i class="fa-solid fa-microphone"></i> Mỹ (US)</button>
+    <button onclick="speak('ru-bi-đi','vi-VN')"><i class="fa-solid fa-language"></i> Tiếng Việt</button>
+</div>
+
+<script>
+function speak(text, lang){
+    const s = new SpeechSynthesisUtterance(text);
+    s.lang = lang;
+    speechSynthesis.speak(s);
+}
+</script>
+
+<!-- MÔ HÌNH ELECTRON -->
+<div class="card">
+    <h2><i class="fa-solid fa-atom"></i> Mô hình nguyên tử Rb (Electron quay động)</h2>
+
+    <div class="atom-container">
+        <div class="atom">
+            <div class="nucleus">Rb<br>Z=37</div>
+
+            <!-- K: 2e -->
+            <div class="orbit k">
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(60px);"></div>
+            </div>
+
+            <!-- L: 8e -->
+            <div class="orbit l">
+                <!-- 8 electrons -->
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(45deg) translateX(90px);"></div>
+                <div class="electron" style="transform: rotate(90deg) translateX(90px);"></div>
+                <div class="electron" style="transform: rotate(135deg) translateX(90px);"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(90px);"></div>
+                <div class="electron" style="transform: rotate(225deg) translateX(90px);"></div>
+                <div class="electron" style="transform: rotate(270deg) translateX(90px);"></div>
+                <div class="electron" style="transform: rotate(315deg) translateX(90px);"></div>
+            </div>
+
+            <!-- M: 18e -->
+            <div class="orbit m">
+                <!-- 18 electrons evenly -->
+                <!-- electrons every 20° -->
+                <!-- I'll generate 18 electrons -->
+                <!-- 360/18 = 20° -->
+                <!-- JavaScript isn't allowed, so hard-code -->
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(20deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(40deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(60deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(80deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(100deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(120deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(140deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(160deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(200deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(220deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(240deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(260deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(280deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(300deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(320deg) translateX(130px);"></div>
+                <div class="electron" style="transform: rotate(340deg) translateX(130px);"></div>
+            </div>
+
+            <!-- N: 8e -->
+            <div class="orbit n">
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(45deg) translateX(170px);"></div>
+                <div class="electron" style="transform: rotate(90deg) translateX(170px);"></div>
+                <div class="electron" style="transform: rotate(135deg) translateX(170px);"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(170px);"></div>
+                <div class="electron" style="transform: rotate(225deg) translateX(170px);"></div>
+                <div class="electron" style="transform: rotate(270deg) translateX(170px);"></div>
+                <div class="electron" style="transform: rotate(315deg) translateX(170px);"></div>
+            </div>
+
+            <!-- O: 1e -->
+            <div class="orbit o">
+                <div class="electron"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- THÔNG TIN -->
+<div class="card">
+    <h2><i class="fa-solid fa-book"></i> Thông tin cơ bản</h2>
+    <table class="property-table">
+        <tr><td>Ký hiệu hoá học</td><td>Rb</td></tr>
+        <tr><td>Tên tiếng Việt</td><td>Rubidi</td></tr>
+        <tr><td>Tên tiếng Anh</td><td>Rubidium</td></tr>
+        <tr><td>Phiên âm</td><td>/ruːˈbɪdiəm/</td></tr>
+        <tr><td>Số hiệu nguyên tử</td><td>37</td></tr>
+        <tr><td>Nguyên tử khối</td><td>85.468</td></tr>
+        <tr><td>Độ âm điện</td><td>0.82</td></tr>
+        <tr><td>Nhóm</td><td>IA – Kim loại kiềm</td></tr>
+        <tr><td>Chu kì</td><td>5</td></tr>
+        <tr><td>Cấu hình electron</td><td>[Kr] 5s¹</td></tr>
+        <tr><td>Số oxi hoá</td><td>+1</td></tr>
+    </table>
+</div>
+
+<!-- TÍNH CHẤT VẬT LÍ -->
+<div class="card">
+    <h2><i class="fa-solid fa-flask"></i> Tính chất vật lí</h2>
+    <ul>
+        <li>Kim loại mềm, màu trắng bạc.</li>
+        <li>Khối lượng riêng: 1.532 g/cm³.</li>
+        <li>Nhiệt độ nóng chảy: 39.3°C (chảy ở gần nhiệt độ phòng).</li>
+        <li>Nhiệt độ sôi: 688°C.</li>
+        <li>Phản ứng mạnh với không khí → phải bảo quản trong dầu.</li>
+        <li>Phát ra ánh sáng tím khi cháy.</li>
+    </ul>
+</div>
+
+<!-- TÍNH CHẤT HOÁ HỌC -->
+<div class="card">
+    <h2><i class="fa-solid fa-fire-flame-simple"></i> Tính chất hoá học</h2>
+    <ul>
+        <li>Là kim loại kiềm → hoạt động rất mạnh.</li>
+        <li>Dễ dàng nhường 1 electron → Rb⁺.</li>
+        <li>Phản ứng dữ dội với nước (mạnh hơn cả Na và K).</li>
+        <li>Bị oxi hóa nhanh trong không khí.</li>
+        <li>Phản ứng mạnh với halogen và lưu huỳnh.</li>
+    </ul>
+</div>
+
+<!-- ỨNG DỤNG -->
+<div class="card">
+    <h2><i class="fa-solid fa-hammer"></i> Ứng dụng của Rubidi</h2>
+    <ul>
+        <li>Dùng trong chế tạo tế bào quang điện.</li>
+        <li>Dùng trong sản xuất đồng hồ nguyên tử (Rb atomic clock).</li>
+        <li>Dùng trong nghiên cứu laser và quang học lượng tử.</li>
+        <li>Dùng làm chất xúc tác trong hóa học hữu cơ.</li>
+        <li>Một số hợp chất Rb dùng trong y học và phân tích hóa học.</li>
+    </ul>
+</div>
+
+<!-- PHƯƠNG TRÌNH -->
+<div class="card">
+    <h2><i class="fa-solid fa-square-root-variable"></i> Một số phương trình phản ứng của Rb</h2>
+
+    <h3>1. Với nước</h3>
+    <pre>2Rb + 2H₂O → 2RbOH + H₂↑</pre>
+
+    <h3>2. Với oxi</h3>
+    <pre>4Rb + O₂ → 2Rb₂O</pre>
+    <pre>Rb + O₂ → RbO₂ (superoxide)</pre>
+
+    <h3>3. Với halogen</h3>
+    <pre>2Rb + Cl₂ → 2RbCl</pre>
+
+    <h3>4. Với lưu huỳnh</h3>
+    <pre>2Rb + S → Rb₂S</pre>
+
+    <h3>5. Với hidro</h3>
+    <pre>2Rb + H₂ → 2RbH</pre>
+
+</div>
+
+</div>
+
+</body>
+</html>
